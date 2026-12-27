@@ -1,0 +1,212 @@
+*{
+    box-sizing: border-box;
+    font-family: "Philosopher", sans-serif;
+}
+
+body{
+    height: 100vh;
+}
+
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header .container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+header .container img{
+    width: 44px;
+    cursor: pointer;
+}
+
+nav ul{
+    display: flex;
+    gap: 30px;
+}
+
+ul li{
+    list-style: none;
+}
+
+li a{
+    text-decoration: none;
+    color: #150C01;
+    font-size: 16px;
+}
+
+li a:hover{
+    color: #DC780B;
+    transition: 0.8s;
+}
+
+button{
+    padding: 10px 20px;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    color: white;
+    background-color: #DC780B;
+    font-size: 16px;
+}
+
+button:hover{
+    border: 2px solid #DC780B;
+    transition: ease 0.8s;
+    border-radius: 5px;
+    background-color: white;
+    color: #DC780B;
+}
+
+.sec-1{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left{
+    width: 550px;
+}
+
+.left h1{
+    font-size: 48px;
+    font-weight: 700;
+    color: #150c01;
+}
+
+.left p{
+    font-size: 16px;
+    font-weight: 500;
+    color: #150c01;
+}
+
+.submit{
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.right{
+    width: 600px;
+    height: 600px;
+}
+
+.right img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Yashirin checkbox */
+#menu-toggle {
+    display: none;
+}
+
+.header-actions {
+    display: none; /* Desktopda burger ko'rinmaydi */
+    align-items: center;
+    gap: 15px;
+}
+
+.burger-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.burger-btn .bar {
+    width: 100%;
+    height: 3px;
+    background-color: #150C01; /* Logo rangiga mos to'q rang */
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* 400px va undan kichik telefon ekranlari uchun */
+@media (max-width: 400px) {
+    .header-container {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+    }
+
+    .header-actions {
+        display: flex; /* Telefonda burger ko'rinadi */
+    }
+
+    /* Booking Now tugmasini telefonda yashirish (joy yetishi uchun) */
+    .header-container > button {
+        display: none;
+    }
+
+    /* Navigatsiya menyusi (yopiq holatda) */
+    .header-container nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        max-height: 0; /* Yopiq */
+        transition: max-height 0.4s ease;
+        z-index: 1000;
+    }
+
+    .header-container nav ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        gap: 15px;
+        margin: 0;
+        list-style: none;
+    }
+
+    .header-container nav ul li a {
+        font-size: 16px;
+        color: #150C01;
+        text-decoration: none;
+    }
+
+    /* Burger bosilganda menyu ochilishi */
+    #menu-toggle:checked ~ nav {
+        max-height: 300px; /* Ochilganda balandligi */
+    }
+
+    /* Burger tugmasi "X" ga aylanishi */
+    #menu-toggle:checked ~ .header-actions .burger-btn .bar:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+    }
+
+    #menu-toggle:checked ~ .header-actions .burger-btn .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    #menu-toggle:checked ~ .header-actions .burger-btn .bar:nth-child(3) {
+        transform: translateY(-8.5px) rotate(-45deg);
+    }
+
+    .sec-1 {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .sec-1 .left {
+        width: 100%;
+    }
+    .sec-1 .right {
+        width: 100%;
+        height: auto;
+        margin-top: 20px;
+    }
+}
